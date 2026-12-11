@@ -1,0 +1,10 @@
+# Versions used for the reported runs (Google Colab, Tesla T4, Python 3.13)
+torch==2.14.1
+ultralytics==8.4.228
+supervision==0.32.3
+huggingface_hub==1.33.0
+pycocotools
+rfdetr[train,loggers]   # version not recorded
+pandas
+numpy
+pillow
