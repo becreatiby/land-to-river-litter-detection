@@ -79,3 +79,7 @@ pip install -r requirements.txt
 ## Licence
 
 Code: MIT (see `LICENSE`). Datasets keep their own licences.
+
+## Notes on `results/convergence_latency/convergence.csv`
+
+Validation mAP50:95 (TACO val) per run, taken from each run's `results.csv`: the last value, the range over the last five epochs, the gain over the last ten epochs, and the best epoch. It covers the 20 completed 40-epoch runs (stage 1 screening, stage 2 seed 0, and seeds 1-2). It leaves out three folders on purpose: two copies of stage-2 runs in `_backup_before_seeds`, one run that was stopped at epoch 3 (`yolo26s_taco_seed1`), and the 80-epoch RT-DETR-L run, which is reported separately. The YOLO26s seed-0 run with PlastOPol has no `results.csv` on disk, so its convergence is not in this table. An earlier version of this file was empty by mistake and has been regenerated.
