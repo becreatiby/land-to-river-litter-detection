@@ -1,0 +1,3 @@
+subset,images,boxes,images_clip,boxes_clip
+road,21,55,24,70
+shore,16,39,32,112
