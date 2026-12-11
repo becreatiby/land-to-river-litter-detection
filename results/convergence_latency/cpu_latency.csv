@@ -1,0 +1,4 @@
+model,median_ms
+yolov8s,81.08
+yolo26s,85.29
+rtdetr-l,414.64
