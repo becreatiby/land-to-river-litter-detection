@@ -1,0 +1,16 @@
+model,seed,floatwaste_AP_plastopol
+yolo26s,0,0.1412
+yolo26s,1,0.1398
+yolo26s,2,0.1380
+yolo26s,3,0.1309
+yolo26s,4,0.1339
+rtdetr-l,0,0.1104
+rtdetr-l,1,0.1571
+rtdetr-l,2,0.1519
+rtdetr-l,3,0.1206
+rtdetr-l,4,0.1199
+yolov8s,0,0.1199
+yolov8s,1,0.1107
+yolov8s,2,0.1086
+yolov8s,3,0.1094
+yolov8s,4,0.1192
