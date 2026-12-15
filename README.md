@@ -2,6 +2,8 @@
 
 Code and result tables for the manuscript **"Can Land-Trained Litter Detectors Monitor Rivers? Accuracy Loss and Lightweight Model Selection"** (Abi, Puspitasari, Sumanto; manuscript in preparation).
 
+**Data archive (predictions, trained weights, split lists, scene-subset labels and key): <https://doi.org/10.5281/zenodo.25254085>** (CC BY 4.0). This repository holds the code and result tables.
+
 Single-class litter detectors are usually trained on public land photographs, while river images with labels are scarce. This study measures how much accuracy a land-trained detector loses on rivers, with confidence intervals over test images, video clips and repeated training runs, and selects a lightweight detector by an explicit rule.
 
 ## What was done
@@ -32,7 +34,7 @@ CPU latency per image: YOLOv8s 81 ms, YOLO26s 85 ms, RT-DETR-L 415 ms. Full tabl
 | `scripts/` | Standalone scripts for the later stages (see below). |
 | `results/` | CSV result tables behind the manuscript. |
 | `results/review_r1/` | Class audit and 640 px training/inference check (supervisor review round 1). |
-| `results/review_r2/` | Five-seed river results, scene-subset (road / shoreline) results, and the labels of the two independent raters (image ids only; see below). |
+| `results/review_r2/` | Five-seed river results, scene-subset (road / shoreline) results, and the labels of the two independent raters and the id-to-file key (see below). |
 | `requirements.txt` | Versions used for the reported runs. |
 
 ### Notebook map (cell numbers, 0-based)
@@ -57,12 +59,12 @@ CPU latency per image: YOLOv8s 81 ms, YOLO26s 85 ms, RT-DETR-L 415 ms. Full tabl
 | `pr_curves_and_error_counts.py` | Precision-recall curves and TP/FP/FN counts at a fixed threshold |
 | `stats_v5.py` | Later statistics revision, including per-clip and per-site counts for FloatWaste |
 | `train_rtdetr_80ep.py` | RT-DETR-L at 80 epochs, a convergence check on the 40-epoch budget |
-| `review_r2_seeds5_scenes.py` | Five-seed river statistics and final scene-subset AP (reads the id-to-file key, which is not in the repository) |
+| `review_r2_seeds5_scenes.py` | Five-seed river statistics and final scene-subset AP (reads the id-to-file key, `results/review_r2/rater_key.csv`; adjust the path in the script) |
 | `water_baseline_loso.py` | Leave-one-site-out "trained on water" baseline on FloatWaste-Indonesia |
 
 ## Scene-subset labels
 
-The 56 TACO test images used for the road and shoreline subsets were shuffled and renamed `img_01` to `img_56`, then rated independently by two authors (Cohen's kappa = 1.00). `results/review_r2/scene_final_labels_two_raters.csv` holds the agreed labels by id; `scene_ai_first_pass.csv` is an earlier first pass by an AI assistant, kept for transparency. The key that maps ids back to TACO file names is **not** included in this repository; it is not needed to read the results and is available from the authors on request.
+The 56 TACO test images used for the road and shoreline subsets were shuffled and renamed `img_01` to `img_56`, then rated independently by two authors (Cohen's kappa = 1.00). `results/review_r2/scene_final_labels_two_raters.csv` holds the agreed labels by id; `scene_ai_first_pass.csv` is an earlier first pass by an AI assistant, kept for transparency. The key that maps ids back to TACO file names is `results/review_r2/rater_key.csv` (also archived on Zenodo, see below); it is needed to rebuild the road and shoreline subsets from the TACO test images.
 
 ## Data
 
