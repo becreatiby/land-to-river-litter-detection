@@ -20,7 +20,9 @@ Single-class litter detectors are usually trained on public land photographs, wh
 | RT-DETR-L | 0.453 | 0.140 | 69.1% |
 | YOLOv8s | 0.402 | 0.113 | 71.9% |
 
-All six configurations lost 67% to 72%. YOLO26s versus RT-DETR-L on the river: difference 0.000 (95% CI -0.020 to 0.028). CPU latency per image: YOLOv8s 81 ms, YOLO26s 85 ms, RT-DETR-L 415 ms. Full tables are in `results/`.
+All six configurations lost 67% to 72%. YOLO26s versus RT-DETR-L on the river (3 seeds): difference 0.000 (95% CI -0.020 to 0.028). Five seeds for the three TACO + PlastOPol models (seeds 3-4 added): river pooled AP50:95 YOLO26s 0.137, RT-DETR-L 0.132, YOLOv8s 0.114; YOLO26s minus RT-DETR-L +0.005 (95% CI -0.011 to 0.021), YOLO26s minus YOLOv8s +0.023 (0.016 to 0.030). See `results/review_r2/`.
+
+CPU latency per image: YOLOv8s 81 ms, YOLO26s 85 ms, RT-DETR-L 415 ms. Full tables are in `results/`.
 
 ## Repository layout
 
@@ -29,6 +31,8 @@ All six configurations lost 67% to 72%. YOLO26s versus RT-DETR-L on the river: d
 | `notebooks/full_experiment_log.ipynb` | The Colab notebook used for the experiments, with outputs removed. It is an exploratory log and includes dead ends and re-runs, in particular the RF-DETR attempts. |
 | `scripts/` | Standalone scripts for the later stages (see below). |
 | `results/` | CSV result tables behind the manuscript. |
+| `results/review_r1/` | Class audit and 640 px training/inference check (supervisor review round 1). |
+| `results/review_r2/` | Five-seed river results, scene-subset (road / shoreline) results, and the labels of the two independent raters (image ids only; see below). |
 | `requirements.txt` | Versions used for the reported runs. |
 
 ### Notebook map (cell numbers, 0-based)
@@ -52,6 +56,13 @@ All six configurations lost 67% to 72%. YOLO26s versus RT-DETR-L on the river: d
 | `convergence_and_latency.py` | Convergence of every run and CPU latency |
 | `pr_curves_and_error_counts.py` | Precision-recall curves and TP/FP/FN counts at a fixed threshold |
 | `stats_v5.py` | Later statistics revision, including per-clip and per-site counts for FloatWaste |
+| `train_rtdetr_80ep.py` | RT-DETR-L at 80 epochs, a convergence check on the 40-epoch budget |
+| `review_r2_seeds5_scenes.py` | Five-seed river statistics and final scene-subset AP (reads the id-to-file key, which is not in the repository) |
+| `water_baseline_loso.py` | Leave-one-site-out "trained on water" baseline on FloatWaste-Indonesia |
+
+## Scene-subset labels
+
+The 56 TACO test images used for the road and shoreline subsets were shuffled and renamed `img_01` to `img_56`, then rated independently by two authors (Cohen's kappa = 1.00). `results/review_r2/scene_final_labels_two_raters.csv` holds the agreed labels by id; `scene_ai_first_pass.csv` is an earlier first pass by an AI assistant, kept for transparency. The key that maps ids back to TACO file names is **not** included in this repository; it is not needed to read the results and is available from the authors on request.
 
 ## Data
 
@@ -73,7 +84,7 @@ pip install -r requirements.txt
 
 - Prediction JSON files, trained weights and run folders are not included because of size.
 - Outputs of the later analysis scripts (`stats_v5.py`, `pr_curves_and_error_counts.py`) are not included; run the scripts to regenerate them.
-- RT-DETR-L had not converged at 40 epochs (validation mAP was still rising); its numbers should be read with that in mind.
+- RT-DETR-L had not converged at 40 epochs (validation mAP was still rising); its numbers should be read with that in mind. Extending the same recipe (AMP fp16, automatic AdamW learning rate) to 80 epochs diverged to NaN losses in two of two seeds (epochs 14 and 30), so no longer-training result is reported; `train_rtdetr_80ep.py` is kept for transparency.
 - The scripts were developed incrementally in a notebook, so they are not a single one-command pipeline.
 
 ## Licence
@@ -83,3 +94,37 @@ Code: MIT (see `LICENSE`). Datasets keep their own licences.
 ## Notes on `results/convergence_latency/convergence.csv`
 
 Validation mAP50:95 (TACO val) per run, taken from each run's `results.csv`: the last value, the range over the last five epochs, the gain over the last ten epochs, and the best epoch. It covers the 20 completed 40-epoch runs (stage 1 screening, stage 2 seed 0, and seeds 1-2). It leaves out three folders on purpose: two copies of stage-2 runs in `_backup_before_seeds`, one run that was stopped at epoch 3 (`yolo26s_taco_seed1`), and the 80-epoch RT-DETR-L run, which is reported separately. The YOLO26s seed-0 run with PlastOPol has no `results.csv` on disk, so its convergence is not in this table. An earlier version of this file was empty by mistake and has been regenerated.
+
+## The "trained on water" baseline
+
+`scripts/water_baseline_loso.py` estimates how well a detector does on the river
+frames when it is trained on river imagery, which bounds how much of the
+accuracy loss is dataset shift rather than inherent difficulty.
+
+FloatWaste-Indonesia is the only annotated water data here, so it has to serve
+as both training and test material. Frames from one clip are near-duplicates, so
+the split is by site, not by frame: each of the nine folds trains on eight sites
+and predicts on the ninth. Three frames (`img_0017.jpg`, `img_0018.jpg`,
+`img_0038.jpg`) carry no site or date in their file names, so they cannot be
+assigned to a fold without risking leakage into their own site's fold; they are
+left out of training and testing, and the pooled out-of-fold score is over the
+remaining 859 frames. The script re-scores the land-trained YOLO26s seed-0
+model on exactly those 859 frames (and on all 862 as a consistency check), so
+the land and water numbers are compared like for like.
+
+Two variants share the folds: `wateronly` starts from the COCO-pretrained
+weights, as the land runs did, and `finetune` starts from the TACO+PlastOPol
+seed-0 checkpoint, identified from the training arguments stored inside the
+checkpoint file (`args.yaml` in that run folder was overwritten by a later
+seed-1 run, while the weights were restored to the seed-0 revision). The contrast between them shows whether the land data
+contributes anything once in-domain frames are available.
+
+No model selection is done. Validation during training is switched off and the
+last epoch's weights are used, because every river frame is either in the fold's
+training set or in its test set, leaving no independent split to select on. The
+land-trained runs selected `best.pt` on the TACO validation split, which is
+independent of the river frames.
+
+Roughly 770 training frames is little data, so this baseline is a lower bound on
+what in-domain training could reach, not a ceiling. It should be reported that
+way.
