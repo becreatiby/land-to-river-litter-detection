@@ -1,0 +1,25 @@
+quantity,subset,estimate,sd,lo,hi,per_seed
+yolov8s_taco,road_final,0.3885,0.086,0.2985,0.5764,0.486 0.325 0.355
+yolov8s_taco,shore_final,0.3855,0.0596,0.3011,0.5024,0.384 0.327 0.446
+yolov8s_plastopol,road_final,0.4346,0.0728,0.3215,0.5181,0.351 0.474 0.479
+yolov8s_plastopol,shore_final,0.4791,0.0361,0.3931,0.5918,0.493 0.438 0.506
+yolo26s_taco,road_final,0.3426,0.0565,0.2555,0.4973,0.368 0.278 0.382
+yolo26s_taco,shore_final,0.4237,0.0286,0.3357,0.4951,0.404 0.457 0.410
+yolo26s_plastopol,road_final,0.3935,0.0293,0.3247,0.5022,0.382 0.427 0.372
+yolo26s_plastopol,shore_final,0.4923,0.0274,0.407,0.6024,0.467 0.522 0.488
+rtdetr-l_taco,road_final,0.3442,0.0458,0.2743,0.4256,0.380 0.360 0.292
+rtdetr-l_taco,shore_final,0.5151,0.0226,0.4789,0.5824,0.517 0.537 0.491
+rtdetr-l_plastopol,road_final,0.4031,0.1045,0.283,0.5205,0.283 0.459 0.467
+rtdetr-l_plastopol,shore_final,0.4629,0.0329,0.3755,0.5753,0.501 0.440 0.448
+yolov8s_plastopol - yolov8s_taco,road_final,0.0461,,-0.2167,0.1972,
+yolov8s_plastopol - yolov8s_taco,shore_final,0.0935,,0.0265,0.1604,
+yolo26s_plastopol - yolo26s_taco,road_final,0.0509,,-0.055,0.1436,
+yolo26s_plastopol - yolo26s_taco,shore_final,0.0686,,-0.0171,0.197,
+rtdetr-l_plastopol - rtdetr-l_taco,road_final,0.0589,,-0.1103,0.2243,
+rtdetr-l_plastopol - rtdetr-l_taco,shore_final,-0.0522,,-0.1616,0.0542,
+yolo26s_plastopol - rtdetr-l_plastopol,road_final,-0.0096,,-0.0912,0.152,
+yolo26s_plastopol - rtdetr-l_plastopol,shore_final,0.0294,,-0.0775,0.1284,
+yolo26s_plastopol - yolov8s_plastopol,road_final,-0.0411,,-0.1371,0.0849,
+yolo26s_plastopol - yolov8s_plastopol,shore_final,0.0132,,-0.0572,0.1098,
+rtdetr-l_plastopol - yolov8s_plastopol,road_final,-0.0315,,-0.0993,0.0808,
+rtdetr-l_plastopol - yolov8s_plastopol,shore_final,-0.0162,,-0.1277,0.0774,
