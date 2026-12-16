@@ -3,8 +3,8 @@ yolov8s_plastopol,yolov8s_taco,taco_all,0.0764,0.0526,0.1036,1.0
 yolov8s_plastopol,yolov8s_taco,taco_road,0.1059,0.0524,0.1708,1.0
 yolov8s_plastopol,yolov8s_taco,taco_shore,0.0446,-0.0105,0.1226,0.929
 yolov8s_plastopol,yolov8s_taco,floatwaste_indo,0.0153,0.0086,0.023,1.0
-yolov8s_plastopol,yolov8s_taco,taco_road_ver,0.1094,0.0438,0.177,0.999
-yolov8s_plastopol,yolov8s_taco,taco_shore_ver,0.1057,-0.0191,0.271,0.952
+yolov8s_plastopol,yolov8s_taco,taco_road_ver,0.1002,0.044,0.1762,
+yolov8s_plastopol,yolov8s_taco,taco_shore_ver,0.1313,-0.0114,0.3378,
 yolov8s_plastopol,yolov8s_taco,fw_low,0.0188,-0.001,0.0407,0.984
 yolov8s_plastopol,yolov8s_taco,fw_mid,0.0228,0.0018,0.0425,0.986
 yolov8s_plastopol,yolov8s_taco,fw_high,0.0185,0.0124,0.0256,1.0
@@ -12,8 +12,8 @@ yolo26s_plastopol,yolo26s_taco,taco_all,0.0676,0.0458,0.0937,1.0
 yolo26s_plastopol,yolo26s_taco,taco_road,0.0533,-0.0044,0.1337,0.959
 yolo26s_plastopol,yolo26s_taco,taco_shore,0.021,-0.0333,0.0988,0.752
 yolo26s_plastopol,yolo26s_taco,floatwaste_indo,0.0329,0.0231,0.0424,1.0
-yolo26s_plastopol,yolo26s_taco,taco_road_ver,0.0531,-0.0206,0.1413,0.916
-yolo26s_plastopol,yolo26s_taco,taco_shore_ver,0.0944,0.0107,0.2285,0.984
+yolo26s_plastopol,yolo26s_taco,taco_road_ver,0.055,-0.0052,0.1323,
+yolo26s_plastopol,yolo26s_taco,taco_shore_ver,0.0995,0.0027,0.2488,
 yolo26s_plastopol,yolo26s_taco,fw_low,0.013,-0.007,0.0398,0.918
 yolo26s_plastopol,yolo26s_taco,fw_mid,0.036,0.0092,0.0694,1.0
 yolo26s_plastopol,yolo26s_taco,fw_high,0.0382,0.0278,0.049,1.0
@@ -21,8 +21,8 @@ rtdetr-l_plastopol,rtdetr-l_taco,taco_all,0.0595,0.0376,0.0818,1.0
 rtdetr-l_plastopol,rtdetr-l_taco,taco_road,0.0576,-0.0069,0.1429,0.96
 rtdetr-l_plastopol,rtdetr-l_taco,taco_shore,0.043,0.0005,0.1011,0.976
 rtdetr-l_plastopol,rtdetr-l_taco,floatwaste_indo,0.0219,0.0039,0.0369,0.998
-rtdetr-l_plastopol,rtdetr-l_taco,taco_road_ver,0.0657,-0.0023,0.1538,0.97
-rtdetr-l_plastopol,rtdetr-l_taco,taco_shore_ver,0.0966,-0.0037,0.2018,0.968
+rtdetr-l_plastopol,rtdetr-l_taco,taco_road_ver,0.0642,-0.0014,0.1435,
+rtdetr-l_plastopol,rtdetr-l_taco,taco_shore_ver,0.0942,-0.0064,0.2207,
 rtdetr-l_plastopol,rtdetr-l_taco,fw_low,-0.028,-0.0594,0.009,0.066
 rtdetr-l_plastopol,rtdetr-l_taco,fw_mid,0.0087,-0.0122,0.0307,0.81
 rtdetr-l_plastopol,rtdetr-l_taco,fw_high,0.0399,0.0204,0.0588,1.0
@@ -30,8 +30,8 @@ yolo26s_plastopol,rtdetr-l_plastopol,taco_all,-0.0312,-0.0578,-0.0059,0.012
 yolo26s_plastopol,rtdetr-l_plastopol,taco_road,-0.0546,-0.1223,0.0025,0.035
 yolo26s_plastopol,rtdetr-l_plastopol,taco_shore,-0.0387,-0.0792,0.0116,0.069
 yolo26s_plastopol,rtdetr-l_plastopol,floatwaste_indo,-0.0001,-0.0195,0.0281,0.423
-yolo26s_plastopol,rtdetr-l_plastopol,taco_road_ver,-0.0579,-0.1341,0.005,0.04
-yolo26s_plastopol,rtdetr-l_plastopol,taco_shore_ver,-0.0714,-0.132,0.0141,0.052
+yolo26s_plastopol,rtdetr-l_plastopol,taco_road_ver,-0.0695,-0.1417,-0.003,
+yolo26s_plastopol,rtdetr-l_plastopol,taco_shore_ver,-0.0405,-0.1216,0.0649,
 yolo26s_plastopol,rtdetr-l_plastopol,fw_low,-0.0215,-0.0606,0.018,0.16
 yolo26s_plastopol,rtdetr-l_plastopol,fw_mid,0.003,-0.0221,0.0337,0.554
 yolo26s_plastopol,rtdetr-l_plastopol,fw_high,-0.0156,-0.0339,0.0078,0.063
@@ -39,8 +39,8 @@ yolo26s_plastopol,yolov8s_plastopol,taco_all,0.019,0.0024,0.0357,0.984
 yolo26s_plastopol,yolov8s_plastopol,taco_road,-0.0041,-0.0349,0.0377,0.441
 yolo26s_plastopol,yolov8s_plastopol,taco_shore,0.0121,-0.0313,0.0665,0.726
 yolo26s_plastopol,yolov8s_plastopol,floatwaste_indo,0.0266,0.0193,0.0338,1.0
-yolo26s_plastopol,yolov8s_plastopol,taco_road_ver,-0.0015,-0.0365,0.049,0.518
-yolo26s_plastopol,yolov8s_plastopol,taco_shore_ver,-0.0116,-0.1093,0.0876,0.518
+yolo26s_plastopol,yolov8s_plastopol,taco_road_ver,-0.0126,-0.057,0.0275,
+yolo26s_plastopol,yolov8s_plastopol,taco_shore_ver,-0.0062,-0.1026,0.0813,
 yolo26s_plastopol,yolov8s_plastopol,fw_low,0.0183,0.0004,0.043,0.98
 yolo26s_plastopol,yolov8s_plastopol,fw_mid,0.0362,0.0135,0.0636,1.0
 yolo26s_plastopol,yolov8s_plastopol,fw_high,0.0303,0.0232,0.0377,1.0
@@ -48,8 +48,8 @@ rtdetr-l_plastopol,yolov8s_plastopol,taco_all,0.0503,0.0249,0.0761,1.0
 rtdetr-l_plastopol,yolov8s_plastopol,taco_road,0.0505,-0.0024,0.1223,0.966
 rtdetr-l_plastopol,yolov8s_plastopol,taco_shore,0.0508,0.0014,0.0948,0.978
 rtdetr-l_plastopol,yolov8s_plastopol,floatwaste_indo,0.0267,-0.0065,0.0496,0.966
-rtdetr-l_plastopol,yolov8s_plastopol,taco_road_ver,0.0564,0.0018,0.1417,0.975
-rtdetr-l_plastopol,yolov8s_plastopol,taco_shore_ver,0.0599,-0.0373,0.1261,0.915
+rtdetr-l_plastopol,yolov8s_plastopol,taco_road_ver,0.0569,-0.0009,0.135,
+rtdetr-l_plastopol,yolov8s_plastopol,taco_shore_ver,0.0342,-0.1069,0.1504,
 rtdetr-l_plastopol,yolov8s_plastopol,fw_low,0.0398,0.0059,0.071,0.989
 rtdetr-l_plastopol,yolov8s_plastopol,fw_mid,0.0331,0.0117,0.055,1.0
 rtdetr-l_plastopol,yolov8s_plastopol,fw_high,0.046,0.0183,0.0667,1.0
